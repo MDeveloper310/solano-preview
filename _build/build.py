@@ -12,9 +12,6 @@ from pathlib import Path
 SITE_URL = "https://scrollcalifornia.com"
 ROBOTS   = "index,follow"   # "noindex,nofollow" hides the whole site (also flips robots.txt)
 PUBLISHED = "2026-11-01"
-STUDIO = "Crenshaw Visuals"
-STUDIO_URL = "https://crenshawvisuals.com"
-IG = "https://www.instagram.com/crenshawvisuals/"
 MIN_INDEX_VIDEOS = 1        # category pages with fewer videos are built but noindexed and left out of the sitemap
 # ========================================================
 
@@ -107,12 +104,12 @@ def tabbar(path):
 
 FOOTER = f'''<footer class="ftr"><div class="wrap">
 <div><a class="logo" href="/">{LOGO}<span>Scroll <b>California</b></span></a>
-<p>California food, on video, city by city. Videos come from our studio, {STUDIO}, and from visitors. Every visitor upload is reviewed by a person before it goes live. Paid placements are always labeled <strong>Sponsored</strong>.</p>
+<p>California food, on video, city by city. Videos come from our studio and from visitors. Every visitor upload is reviewed by a person before it goes live. Paid placements are always labeled <strong>Sponsored</strong>.</p>
 <p><a href="/newsletter/">Get new spots by email &rarr;</a></p></div>
 <div><h2>Explore</h2><ul><li><a href="/">Feed</a></li><li><a href="/cities/">Cities</a></li><li><a href="/food/">Food categories</a></li><li><a href="/restaurants/">All places</a></li><li><a href="/search/">Search &amp; near me</a></li></ul></div>
 <div><h2>Share &amp; business</h2><ul><li><a href="/upload/">Upload a food video</a></li><li><a href="/claim/">Claim your place</a></li><li><a href="/submit/">Suggest a spot</a></li><li><a href="/advertise/">Advertise</a></li></ul></div>
 <div><h2>About</h2><ul><li><a href="/about/">About</a></li><li><a href="/guidelines/">Community guidelines</a></li><li><a href="/dmca/">Copyright &amp; takedowns</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/privacy/#do-not-sell">Do Not Sell or Share</a></li></ul></div>
-<p class="small" style="grid-column:1/-1;margin:0">&copy; 2026 Scroll California &middot; Made by <a href="{STUDIO_URL}" rel="noopener">{STUDIO}</a></p>
+<p class="small" style="grid-column:1/-1;margin:0">&copy; 2026 Scroll California</p>
 </div></footer>'''
 
 def write(path, body, priority=None):
@@ -138,13 +135,13 @@ def place_vids(p): return sorted(vids_for(lambda v: v.get("place") == p["slug"])
 def poster(v): return v["media"] + ".jpg"
 def credit_of(v):
     cr = v.get("creator") or {}
-    return f"Uploaded by {cr.get('name') or 'a visitor'}" if v["ugc"] else f"Filmed by {STUDIO}"
+    return f"Uploaded by {cr.get('name') or 'a visitor'}" if v["ugc"] else "Filmed by our studio"
 def tag_of(v): return " · ".join(x for x in [(dish_names(v) or ["Food"])[0], city_name(v.get("city"))] if x)
 
 def video_ld(v):
     p = PLACES.get(v.get("place"))
     cr = v.get("creator") or {}
-    creator = {"@type": "Organization", "name": STUDIO, "url": STUDIO_URL} if not v["ugc"] else {"@type": "Person", "name": cr.get("name") or "Scroll California visitor"}
+    creator = {"@type": "Organization", "name": "Scroll California", "url": SITE_URL} if not v["ugc"] else {"@type": "Person", "name": cr.get("name") or "Scroll California visitor"}
     j = {"@context": "https://schema.org", "@type": "VideoObject", "name": v["title"], "description": v["desc"],
          "thumbnailUrl": [SITE_URL + poster(v)], "uploadDate": (v.get("uploaded") or PUBLISHED) + "T09:00:00-08:00",
          "duration": iso(v["duration"]), "contentUrl": SITE_URL + v["media"] + ".mp4", "embedUrl": SITE_URL + vurl(v),
@@ -164,7 +161,7 @@ def tile(v):
 
 def disclosure(p):
     if not p or not p.get("client"): return ""
-    return f'<p class="note"><strong>Disclosure:</strong> {STUDIO}, the studio that runs Scroll California, has filmed for {e(p["name"])} as a paid client. This page is not a paid ad. If that ever changes, we label it <strong>Sponsored</strong>.</p>'
+    return f'<p class="note"><strong>Disclosure:</strong> This place has been filmed as paid client work. This page is not a paid ad. If that ever changes, we label it <strong>Sponsored</strong>.</p>'
 
 def dish_pills(slugs, link=True):
     return " ".join((f'<a class="pill" href="{durl(DISHES[s])}">{DISHES[s]["emoji"]} {e(DISHES[s]["name"])}</a>' if link else f'<span class="pill">{e(DISHES[s]["name"])}</span>') for s in slugs if s in DISHES)
@@ -202,8 +199,7 @@ def build_home():
     city_pills = " ".join(f'<a class="pill" href="{curl(c)}">{e(c["name"])}</a>' for c in CITIES.values())
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Scroll California", "url": SITE_URL + "/", "description": "California food on video, city by city.",
            "potentialAction": {"@type": "SearchAction", "target": SITE_URL + "/search/?q={search_term_string}", "query-input": "required name=search_term_string"}},
-          {"@context": "https://schema.org", "@type": "Organization", "name": "Scroll California", "url": SITE_URL + "/", "logo": f"{SITE_URL}/icon-512.png",
-           "sameAs": [IG, STUDIO_URL], "parentOrganization": {"@type": "Organization", "name": STUDIO, "url": STUDIO_URL}},
+          {"@context": "https://schema.org", "@type": "Organization", "name": "Scroll California", "url": SITE_URL + "/", "logo": f"{SITE_URL}/icon-512.png"},
           {"@context": "https://schema.org", "@type": "ItemList", "name": "Latest food videos", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE_URL + vurl(v)} for i, v in enumerate(FEED)]}]
     extra = f'<link rel="preload" as="image" href="{poster(FEED[0])}" fetchpriority="high">\n'
     body = head("/", "Scroll California: California food on video, city by city", "Swipe short food videos from California restaurants, city by city: tacos, steak, desserts, drinks and more. Upload your own food videos too.", jsonld=ld, extra=extra, htmlcls="feedhtml", app=True)
@@ -261,7 +257,7 @@ def build_videos():
         if dish_names(v): facts += f'<li><b>Food</b><span>{dish_pills(v["dishes"])}</span></li>'
         cr = v.get("creator") or {}
         facts += f'<li><b>Length</b>{v["duration"]} seconds</li>'
-        facts += (f'<li><b>Uploaded by</b>{e(cr.get("name") or "A visitor")}</li><li><b>Reviewed</b>Checked by a person before publishing</li>' if v["ugc"] else f'<li><b>Filmed by</b><a href="{STUDIO_URL}" rel="noopener">{STUDIO}</a></li>')
+        facts += (f'<li><b>Uploaded by</b>{e(cr.get("name") or "A visitor")}</li><li><b>Reviewed</b>Checked by a person before publishing</li>' if v["ugc"] else '<li><b>Filmed by</b>Our studio</li>')
         others = "".join(tile(o) for o in FEED if o["slug"] != v["slug"])
         venue_note = "" if p else '<p class="note">We\'re confirming the venue for this clip. If it\'s yours, <a href="/claim/">tell us</a>.</p>'
         main = f'''<div class="wrap"><div class="split">
@@ -421,7 +417,7 @@ def build_static():
         raw = f.read_text()
         m = re.match(r"<!--\s*(\{.*?\})\s*-->\n", raw, re.S)
         meta = json.loads(m.group(1)); body = raw[m.end():]
-        body = body.replace("{{NEWS_FORM}}", news_form(meta["path"].strip("/") or "page")).replace("{{IG}}", IG).replace("{{STUDIO_URL}}", STUDIO_URL)
+        body = body.replace("{{NEWS_FORM}}", news_form(meta["path"].strip("/") or "page"))
         page(meta["path"], meta["title"], meta["desc"], body, meta.get("priority", 0.5), jsonld=meta.get("jsonld"))
 
 REDIRECTS = {"/media-kit/": "/advertise/#media-kit", "/get-featured/": "/advertise/", "/apply/": "/submit/",

@@ -12,7 +12,7 @@ window.SC_CONFIG = {
   /* 2) Forms (submit a spot, advertise inquiry). Uses the same FormSubmit
      email relay the old site used, so submissions go to Carlos's inbox.
      Not test-submitted during the rebuild (that would send an email).
-     Set to "" to disable and show the Instagram fallback instead. */
+     Set to "" to disable online sending. The page then asks the visitor to try again later. */
   formEndpoint: "https://formsubmit.co/ajax/dd668362a53c8f8c38bcc1fdba5c473c",
 
   /* 3) Newsletter. NOT CONNECTED to a newsletter tool yet.
@@ -25,8 +25,8 @@ window.SC_CONFIG = {
      While "" the Pay button on /advertise/ stays hidden. */
   stripeLink: "",
 
-  /* 5) Contact fallbacks shown when a form can't be sent. */
-  instagram: "https://www.instagram.com/crenshawvisuals/",
+  /* 5) Unused. Forms no longer link out to a social account when sending fails. */
+  instagram: "",
 
   /* 6) Sponsors. EMPTY = every "Sponsored" slot stays hidden.
      Only add a real, paying sponsor who agreed to the placement.

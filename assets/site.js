@@ -110,12 +110,12 @@
       var data = {}; new FormData(f).forEach(function (v, k) { if (k !== "_honey") data[k] = v; });
       data._subject = "Scroll California: " + (f.dataset.subject || kind);
       data.page = location.pathname;
-      if (!ep) { st.className = "f-status err"; st.innerHTML = 'Online form isn\'t switched on yet. Please DM us on <a href="' + esc(cfg.instagram) + '">Instagram</a>.'; return; }
+      if (!ep) { st.className = "f-status err"; st.textContent = "Online form isn't switched on yet. Please try again later."; return; }
       st.className = "f-status"; st.textContent = "Sending…";
       var btn = f.querySelector("[type=submit]"); btn.disabled = true;
       fetch(ep, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) })
         .then(function (r) { if (!r.ok) throw 0; st.className = "f-status ok"; st.textContent = f.dataset.ok || "Thanks! We got it."; f.reset(); track("form_submit", kind); })
-        .catch(function () { st.className = "f-status err"; st.innerHTML = 'That didn\'t go through. Please try again, or DM us on <a href="' + esc(cfg.instagram) + '">Instagram</a>.'; })
+        .catch(function () { st.className = "f-status err"; st.textContent = "That didn't go through. Please try again in a little while."; })
         .then(function () { btn.disabled = false; });
     });
   });
