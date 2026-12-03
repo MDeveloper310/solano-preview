@@ -9,5 +9,5 @@ Source clips (all Crenshaw Visuals, /workspace/crenshaw-visuals-social/dropbox-p
  tableside-flambe            <- Video Aug 19 2026, 8 19 16 PM.mov  0-16.9s (venue unconfirmed)
  omni-sf-stay                <- Video Sep 27 2026, 3 21 51 PM.mov  0-28s
  omni-sf-lobby               <- Video Sep 27 2026, 3 33 01 PM.mov  2-18s
- crenshaw-visuals-showreel   <- /workspace/commercial/CV-Commercial-v2.mp4 (original synthesized music; used on /advertise/ only)
+ studio-showreel   <- /workspace/commercial/CV-Commercial-v2.mp4 (original synthesized music; used on /advertise/ only)
 Audio removed from all client clips (music rights in the original exports unknown).
